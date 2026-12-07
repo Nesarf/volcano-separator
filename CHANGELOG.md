@@ -1,5 +1,8 @@
 # Changelog
 
+Version boundaries are the git tags; the date after each version is the tag's creation date. Where a
+release carried more work than a list can hold, the entries are grouped by subject and say so.
+
 ## Unreleased
 
 ### Changed
@@ -1594,7 +1597,7 @@
     volume allow would immediately fire on legitimate work such as uv building in
     `D:\DaShaoHuo\cache\uv\builds-v0\.tmp*\`.
 
-## 1.5.0 — 2026-10-04
+## v1.5.0 — 2026-10-04
 
 ### Added
 
@@ -1603,14 +1606,14 @@
 - The open-questions output now says which decisions are still real, rather than listing ones
   already resolved.
 
-## 1.4.0 — 2026-10-04
+## v1.4.0 — 2026-10-04
 
 ### Added
 
 - Custody that somebody else ended is now reported as such. A release is not always ours to
   perform, and the record previously could not tell the difference.
 
-## 1.3.0 — 2026-10-04
+## v1.3.0 — 2026-10-04
 
 ### Added
 
@@ -1624,7 +1627,7 @@
 - The recorder's lock guard was not guarding: the lock file was held but empty, so reading a pid
   from it threw and the guard treated a live lock as stale.
 
-## 1.2.0 — 2026-10-03
+## v1.2.0 — 2026-10-03
 
 ### Fixed
 
@@ -1633,7 +1636,7 @@
 - A forgotten freeze now speaks up. Previously a suspension outlived the run that created it in
   silence.
 
-## 1.1.0 — 2026-10-03
+## v1.1.0 — 2026-10-03
 
 The release where the tool stopped being only a service watchdog. Everything below exists
 because "the service is up" turned out to be a much smaller claim than "the machine is legible".
@@ -1693,7 +1696,7 @@ because "the service is up" turned out to be a much smaller claim than "the mach
 - The custody window is handed to the OS rather than kept as our child, so it survives us.
 - Two smoke checks were corrected to accept degradation that is in fact correct.
 
-## 1.0.1 — 2026-09-30
+## v1.0.1 — 2026-09-30
 
 Found the same day, by the tool failing to notice its own service misbehaving.
 
@@ -1720,7 +1723,7 @@ exists for -- an "up" signal that does not mean "working" is worse than no signa
 
 - `status --json` gained `postgres` and `log` sections; `database` now also reports `listening`.
 
-## 1.0.0 — 2026-09-30
+## v1.0.0 — 2026-09-30
 
 First release. Extracted from a real failure on a machine where the Hindsight daemon
 was dying silently, and the cause turned out to be structural rather than incidental.
