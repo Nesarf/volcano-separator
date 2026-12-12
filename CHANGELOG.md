@@ -3,7 +3,7 @@
 Version boundaries are the git tags; the date after each version is the tag's creation date. Where a
 release carried more work than a list can hold, the entries are grouped by subject and say so.
 
-## Unreleased
+## v1.6.0 — 2026-11-27
 
 ### Changed
 
