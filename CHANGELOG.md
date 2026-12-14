@@ -5,6 +5,25 @@ release carried more work than a list can hold, the entries are grouped by subje
 
 ## v1.6.0 — 2026-11-27
 
+### Fixed
+
+- **`serve` no longer starts a second daemon while the first one is still loading.** The only thing it
+  checked was whether the port answered, and the daemon spends tens of seconds loading its embedding and
+  reranker models before it binds anything — so during a *healthy* start the port probe says "down" for
+  several ticks of the five-minute heartbeat. Each tick launched another `uvx ... daemon start`, and
+  `--idle-timeout 0` keeps those alive for ever. On 2026-12-14 that produced five uvx/uv pairs in
+  fourteen minutes, none of them serving, all of them waiting on the same models; from the outside it
+  read as a pile of stray windows rather than one service starting.
+  - The evidence a process list can give and a socket probe cannot: a daemon that has not bound yet is
+    invisible to every port check and obvious to `Get-Process`. `serve` now asks `liveProcesses` whether
+    anything carrying `hindsight` and `daemon` in its command line is already running, and skips with
+    `inFlight: [pids]` instead of starting another.
+  - **It is written but only partly exercised**, and that is worth stating plainly: the process listing
+    covers `uvx.exe`, `uv.exe`, `hindsight-api.exe`, `postgres.exe`, `wscript.exe` and `cmd.exe`, while a
+    daemon started directly as `hindsight-embed.exe` is not in that list. Every heartbeat start goes
+    through `uvx`, so the path that produced the pile is covered; the direct one is not, and a future
+    check aimed at that shape would need the whitelist widened rather than the filter loosened.
+
 ### Changed
 
 - **`vos web` is a foreground command, and that is now written down as the design rather than left looking
